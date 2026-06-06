@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electrical Resistance & Resistivity - Interactive Lesson</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      }
+    };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        .canvas-container {
+            position: relative;
+            background: #0f172a;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #334155;
+        }
+        .task-box {
+            border-left: 4px solid #06b6d4;
+            background: #ecfeff;
+        }
+        .derivation-block {
+            background: #f1f5f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Times New Roman', Times, serif;
+            line-height: 1.8;
+        }
+        .formula {
+            font-style: italic;
+            font-size: 1.25rem;
+        }
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+
+    <!-- Header -->
+    <header class="bg-slate-950 text-white py-12 px-6 shadow-lg border-b border-cyan-500/30">
+        <div class="max-w-4xl mx-auto">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 bg-clip-text text-transparent bg-gradient-to-r from-cyan-200 to-teal-400">
+                Electrical Resistance &amp; Resistivity
+            </h1>
+            <div class="flex flex-wrap gap-3 mb-6">
+                <span class="bg-cyan-950 text-cyan-300 border border-cyan-800/50 px-3 py-1 rounded-full text-sm font-semibold">Ohm's Law</span>
+                <span class="bg-cyan-950 text-cyan-300 border border-cyan-800/50 px-3 py-1 rounded-full text-sm font-semibold">Resistivity ($\rho$)</span>
+                <span class="bg-cyan-950 text-cyan-300 border border-cyan-800/50 px-3 py-1 rounded-full text-sm font-semibold">Lattice Scattering</span>
+                <span class="bg-cyan-950 text-cyan-300 border border-cyan-800/50 px-3 py-1 rounded-full text-sm font-semibold">Temperature Dependence</span>
+            </div>
+            <div class="bg-cyan-950/40 p-6 rounded-xl border border-cyan-900/40">
+                <div class="text-xs font-bold uppercase tracking-wider text-cyan-400 mb-1">AQA / OCR / EDEXCEL / IB</div>
+                <h2 class="text-xl font-semibold mb-2 text-cyan-300">Learning Objectives</h2>
+                <ul class="list-disc ml-5 space-y-1 text-slate-300">
+                    <li>Define electrical resistance ($R = \frac{V}{I}$) and analyze Ohmic vs. non-Ohmic conductors.</li>
+                    <li>State and apply the resistivity formula: $R = \rho \frac{L}{A}$.</li>
+                    <li>Explain the microscopic origin of resistance as electron collisions with vibrating lattice cations.</li>
+                    <li>Investigate the physical factors that affect the electrical resistance of conductors.</li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto py-12 px-6 space-y-16">
+
+        <!-- Nature of Science -->
+        <section class="prose prose-cyan max-w-none">
+            <h2 class="text-2xl font-bold border-b-2 border-cyan-200 pb-2">Nature of Science</h2>
+            <p class="italic text-slate-600">
+                "In the early 19th century, Peter Barlow proposed a law asserting that electric current was directly proportional to the square root of a conductor's cross-sectional area and inversely proportional to its length. This incorrect model held back research into long-distance telegraphy for years. Even when Georg Ohm published his landmark law, it was widely neglected by the scientific community. It was only when Heinrich Lenz demonstrated that Ohm's Law correctly accounted for the dependency of current on voltage—which Barlow had kept constant—that Ohm's work was accepted. This historical conflict underscores the fundamental importance of repeatability, peer review, and independent validation in scientific inquiry."
+            </p>
+        </section>
+
+        <!-- Section 1: Microscopic Origin of Resistance -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-cyan-200 pb-2">1. Microscopic Conduction &amp; Resistance</h2>
+            <p>
+                In solid metals, atoms are arranged in a rigid, regular crystalline lattice structure, surrounded by a sea of delocalized free valence electrons. 
+            </p>
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-4">
+                <p class="text-sm">
+                    When an external electric field is applied, these free electrons accelerate but continuously undergo **inelastic scattering collisions** with the vibrating positive lattice cations:
+                </p>
+                <ul class="list-disc ml-6 space-y-2 text-xs text-slate-600 leading-relaxed">
+                    <li>The electrons lose their accumulated kinetic energy during these collisions, transferring it to the lattice ions.</li>
+                    <li>This energy transfer causes the lattice ions to vibrate more violently about their equilibrium positions.</li>
+                    <li>Macroscopically, this increased molecular agitation is observed as a **rise in temperature** of the conductor.</li>
+                    <li>The overall impedance to the coordinated movement of these charge carriers is what we define as **electrical resistance**.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Section 2: Ohm's Law & V-I Characteristics -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-cyan-200 pb-2">2. Ohm's Law &amp; Characteristic Curves</h2>
+            <p class="text-sm">
+                George Ohm discovered that for most metallic conductors at a constant temperature, the current ($I$) flowing through the conductor is directly proportional to the potential difference ($V$) applied across it:
+            </p>
+            <div class="derivation-block text-center text-xl font-bold text-slate-900">
+                $$V \propto I \implies V = I R \implies R = \frac{V}{I}$$
+            </div>
+            <p class="text-xs text-slate-500 text-center">
+                Where $R$ is the electrical resistance of the component, measured in Ohms ($\Omega = \text{V A}^{-1}$).
+            </p>
+
+            <h3 class="font-bold text-lg text-slate-800 mt-6">Ohmic vs. Non-Ohmic Devices</h3>
+            <p class="text-sm">
+                Components that obey Ohm's Law are called **Ohmic conductors** and exhibit a linear relationship on an $I\text{-}V$ plot (where current $I$ is plotted on the vertical axis and potential difference $V$ on the horizontal axis). Many common components are **non-Ohmic**:
+            </p>
+
+            <!-- Dynamic I-V Characteristic Card Deck -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Filament Lamp -->
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-4 items-center">
+                    <div class="flex-1 space-y-2">
+                        <span class="bg-amber-100 text-amber-800 text-[10px] px-2 py-0.5 rounded font-bold">Non-Ohmic</span>
+                        <h4 class="font-bold text-sm text-slate-800">Filament Lamp</h4>
+                        <p class="text-[11px] text-slate-500 leading-normal">
+                            As current increases, the temperature of the filament rises. This increases lattice ion thermal vibrations, leading to more frequent scattering collisions and a corresponding **increase in resistance** (the $I\text{-}V$ curve bends to become flatter).
+                        </p>
+                    </div>
+                    <div class="bg-slate-950 rounded-2xl p-3 border border-slate-800 shrink-0 flex items-center justify-center w-28 h-28 shadow-inner">
+                        <svg width="100" height="100" viewBox="0 0 100 100" class="overflow-visible">
+                            <!-- Helper grid divisions -->
+                            <line x1="15" y1="50" x2="85" y2="50" stroke="#334155" stroke-width="0.75" stroke-dasharray="2" />
+                            <line x1="50" y1="15" x2="50" y2="85" stroke="#334155" stroke-width="0.75" stroke-dasharray="2" />
+
+                            <!-- Axes with arrows -->
+                            <path d="M 12 50 L 88 50" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-axis)" />
+                            <path d="M 50 88 L 50 12" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-axis)" />
+                            <text x="95" y="53" font-size="8" fill="#94a3b8" text-anchor="end" font-weight="bold">V</text>
+                            <text x="50" y="8" font-size="8" fill="#94a3b8" text-anchor="middle" font-weight="bold">I</text>
+                            
+                            <!-- Symmetric S-curve -->
+                            <path d="M 18 64 C 34 62, 44 56, 50 50 C 56 44, 66 38, 82 36" fill="none" stroke="#fbbf24" stroke-width="2.5" />
+                            <circle cx="50" cy="50" r="2.5" fill="#ffffff" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Semiconductor Diode -->
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-4 items-center">
+                    <div class="flex-1 space-y-2">
+                        <span class="bg-rose-100 text-rose-800 text-[10px] px-2 py-0.5 rounded font-bold">Non-Ohmic</span>
+                        <h4 class="font-bold text-sm text-slate-800">Semiconductor Diode</h4>
+                        <p class="text-[11px] text-slate-500 leading-normal">
+                            Allows current to flow easily in only one direction (forward bias) after a threshold voltage (typically $0.6\text{ V}$) is exceeded, where the slope increases dramatically. In reverse bias, it blocks current completely.
+                        </p>
+                    </div>
+                    <div class="bg-slate-950 rounded-2xl p-3 border border-slate-800 shrink-0 flex items-center justify-center w-28 h-28 shadow-inner">
+                        <svg width="100" height="100" viewBox="0 0 100 100" class="overflow-visible">
+                            <!-- Helper grid divisions -->
+                            <line x1="15" y1="50" x2="85" y2="50" stroke="#334155" stroke-width="0.75" stroke-dasharray="2" />
+                            <line x1="50" y1="15" x2="50" y2="85" stroke="#334155" stroke-width="0.75" stroke-dasharray="2" />
+
+                            <!-- Axes with arrows -->
+                            <path d="M 12 50 L 88 50" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-axis)" />
+                            <path d="M 50 88 L 50 12" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-axis)" />
+                            <text x="95" y="53" font-size="8" fill="#94a3b8" text-anchor="end" font-weight="bold">V</text>
+                            <text x="50" y="8" font-size="8" fill="#94a3b8" text-anchor="middle" font-weight="bold">I</text>
+                            
+                            <!-- Diode curve -->
+                            <path d="M 18 50.5 L 65 50.5 Q 72 49, 78 20" fill="none" stroke="#f43f5e" stroke-width="2.5" />
+                            <circle cx="50" cy="50" r="2.5" fill="#ffffff" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- NTC Thermistor -->
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-4 items-center">
+                    <div class="flex-1 space-y-2">
+                        <span class="bg-sky-100 text-sky-800 text-[10px] px-2 py-0.5 rounded font-bold">Non-Ohmic</span>
+                        <h4 class="font-bold text-sm text-slate-800">NTC Thermistor</h4>
+                        <p class="text-[11px] text-slate-500 leading-normal">
+                            Made of semiconductor materials. As temperature (or voltage) increases, thermal energy ruptures covalent bonds, releasing a massive number of free charge carriers, which exponentially **decreases its resistance** (increasing the curve slope).
+                        </p>
+                    </div>
+                    <div class="bg-slate-950 rounded-2xl p-3 border border-slate-800 shrink-0 flex items-center justify-center w-28 h-28 shadow-inner">
+                        <svg width="100" height="100" viewBox="0 0 100 100" class="overflow-visible">
+                            <!-- Helper grid divisions -->
+                            <line x1="15" y1="50" x2="85" y2="50" stroke="#334155" stroke-width="0.75" stroke-dasharray="2" />
+                            <line x1="50" y1="15" x2="50" y2="85" stroke="#334155" stroke-width="0.75" stroke-dasharray="2" />
+
+                            <!-- Axes with arrows -->
+                            <path d="M 12 50 L 88 50" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-axis)" />
+                            <path d="M 50 88 L 50 12" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-axis)" />
+                            <text x="95" y="53" font-size="8" fill="#94a3b8" text-anchor="end" font-weight="bold">V</text>
+                            <text x="50" y="8" font-size="8" fill="#94a3b8" text-anchor="middle" font-weight="bold">I</text>
+                            
+                            <!-- Thermistor curve -->
+                            <path d="M 25 78 C 38 64, 45 54, 50 50 C 55 46, 62 36, 75 22" fill="none" stroke="#38bdf8" stroke-width="2.5" />
+                            <circle cx="50" cy="50" r="2.5" fill="#ffffff" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- Ohmic Conductor -->
+                <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-4 items-center">
+                    <div class="flex-1 space-y-2">
+                        <span class="bg-emerald-100 text-emerald-800 text-[10px] px-2 py-0.5 rounded font-bold">Ohmic</span>
+                        <h4 class="font-bold text-sm text-slate-800">Ohmic Resistor</h4>
+                        <p class="text-[11px] text-slate-500 leading-normal">
+                            Exhibits a perfectly constant resistance at a constant temperature. The $I\text{-}V$ curve is a completely straight line passing through the origin; its constant gradient is equal to the reciprocal of resistance ($1/R$).
+                        </p>
+                    </div>
+                    <div class="bg-slate-950 rounded-2xl p-3 border border-slate-800 shrink-0 flex items-center justify-center w-28 h-28 shadow-inner">
+                        <svg width="100" height="100" viewBox="0 0 100 100" class="overflow-visible">
+                            <!-- Helper grid divisions -->
+                            <line x1="15" y1="50" x2="85" y2="50" stroke="#334155" stroke-width="0.75" stroke-dasharray="2" />
+                            <line x1="50" y1="15" x2="50" y2="85" stroke="#334155" stroke-width="0.75" stroke-dasharray="2" />
+
+                            <!-- Axes with arrows -->
+                            <path d="M 12 50 L 88 50" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-axis)" />
+                            <path d="M 50 88 L 50 12" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow-axis)" />
+                            <text x="95" y="53" font-size="8" fill="#94a3b8" text-anchor="end" font-weight="bold">V</text>
+                            <text x="50" y="8" font-size="8" fill="#94a3b8" text-anchor="middle" font-weight="bold">I</text>
+                            
+                            <!-- Straight line -->
+                            <line x1="22" y1="78" x2="78" y2="22" stroke="#10b981" stroke-width="2.5" />
+                            <circle cx="50" cy="50" r="2.5" fill="#ffffff" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Global SVG Marker Definitions (Avoids duplication across SVGs) -->
+            <svg width="0" height="0" class="absolute hidden">
+                <defs>
+                    <marker id="arrow-axis" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+                        <polygon points="0 1, 5 3, 0 5" fill="#475569" />
+                    </marker>
+                </defs>
+            </svg>
+        </section>
+
+        <!-- Section 3: Virtual Laboratory: Ohm's Law Verification -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-cyan-200 pb-2">3. Virtual Laboratory: Ohm's Law Verification</h2>
+            <p class="text-sm">
+                In this virtual laboratory, you can investigate the linear relationship between voltage and current for a standard resistor. Adjust the power supply voltage, observe the readings on the virtual meters, and click <strong>Record Point</strong>. The system will automatically construct an observation table, plot the $I\text{-}V$ graph, and perform a linear regression to find the exact resistance from the gradient of the best-fit line.
+            </p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Left: Virtual Circuit Board (5 cols) -->
+                <div class="canvas-container h-[460px] flex flex-col justify-between p-4 bg-slate-900 lg:col-span-5">
+                    <div class="flex justify-between items-center text-white text-xs font-mono bg-black/40 p-2 rounded">
+                        <div>Component: <span class="text-cyan-400 font-bold">Standard Resistor</span></div>
+                        <div>True Value: <span id="lbl-true-r" class="text-yellow-400 font-bold">50.0 Ω</span></div>
+                    </div>
+
+                    <!-- Circuit Schematic SVG -->
+                    <div class="relative w-full h-44 flex items-center justify-center bg-slate-950 rounded-xl border border-slate-800 overflow-hidden">
+                        <svg width="260" height="150" viewBox="0 0 260 150" class="overflow-visible">
+                            <!-- Wires -->
+                            <path d="M 50 110 L 50 40 L 210 40 L 210 110 L 160 110" fill="none" stroke="#475569" stroke-width="2.5" />
+                            <path d="M 50 110 L 80 110" fill="none" stroke="#475569" stroke-width="2.5" />
+
+                            <!-- Variable DC Power Supply (Bottom Left) -->
+                            <g transform="translate(120, 110)">
+                                <rect x="-25" y="-12" width="50" height="24" fill="#1e293b" stroke="#cbd5e1" stroke-width="1.5" />
+                                <text x="0" y="4" font-size="8" fill="#cbd5e1" text-anchor="middle" font-weight="bold" id="svg-power-val">6.0 V</text>
+                                <!-- Arrow indicating variable -->
+                                <path d="M -15 15 L 15 -15" stroke="#ef4444" stroke-width="1.5" marker-end="url(#arrow-red-p)" />
+                            </g>
+
+                            <!-- Ammeter (Top Wire) -->
+                            <g transform="translate(130, 40)">
+                                <circle cx="0" cy="0" r="12" fill="#0f172a" stroke="#22d3ee" stroke-width="2" />
+                                <text x="0" y="3.5" fill="#22d3ee" font-size="10" font-weight="bold" text-anchor="middle">A</text>
+                            </g>
+
+                            <!-- Standard Resistor (Right Wire) -->
+                            <g transform="translate(210, 75)">
+                                <rect x="-8" y="-18" width="16" height="36" fill="#0f172a" stroke="#fb923c" stroke-width="2" />
+                                <text x="12" y="4" font-size="8" fill="#fb923c" font-weight="bold">R</text>
+                            </g>
+
+                            <!-- Voltmeter (Parallel around Resistor) -->
+                            <path d="M 210 50 L 250 50 L 250 100 L 210 100" fill="none" stroke="#a855f7" stroke-width="1.5" stroke-dasharray="2" />
+                            <g transform="translate(250, 75)">
+                                <circle cx="0" cy="0" r="10" fill="#0f172a" stroke="#a855f7" stroke-width="1.5" />
+                                <text x="0" y="3.5" fill="#a855f7" font-size="9" font-weight="bold" text-anchor="middle">V</text>
+                            </g>
+
+                            <defs>
+                                <marker id="arrow-red-p" markerWidth="6" markerHeight="5" refX="6" refY="2.5" orient="auto">
+                                    <polygon points="0 0, 6 2.5, 0 5" fill="#ef4444" />
+                                </marker>
+                            </defs>
+                        </svg>
+                    </div>
+
+                    <!-- Controls -->
+                    <div class="grid grid-cols-1 gap-2 text-white text-xs font-sans">
+                        <div class="flex justify-between items-center gap-2">
+                            <span class="text-slate-300 font-semibold">Select Resistor:</span>
+                            <div class="flex gap-1 flex-1 justify-end">
+                                <button onclick="setTrueResistor(10)" id="btn-r-10" class="px-2 py-1 bg-slate-800 rounded border border-slate-700">10 Ω</button>
+                                <button onclick="setTrueResistor(50)" id="btn-r-50" class="px-2 py-1 bg-cyan-600 rounded border border-cyan-500 font-bold">50 Ω</button>
+                                <button onclick="setTrueResistor(100)" id="btn-r-100" class="px-2 py-1 bg-slate-800 rounded border border-slate-700">100 Ω</button>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 font-semibold mb-1 flex justify-between">
+                                <span>Adjust Voltage ($V$):</span>
+                                <span id="slider-lab-v-lbl" class="text-cyan-400 font-bold">6.00 V</span>
+                            </label>
+                            <input type="range" id="slider-lab-v" min="0.0" max="12.0" step="0.5" value="6.0" class="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer" oninput="updateLabSimulation()">
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="recordLabPoint()" class="flex-1 bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-2 rounded text-center text-xs transition">Record Point</button>
+                            <button onclick="clearLabData()" class="flex-1 bg-slate-700 hover:bg-slate-600 text-white font-bold py-2 rounded text-center text-xs transition">Clear Data</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Auto-Plotting I-V Graph (7 cols) -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 lg:col-span-7 h-[460px] flex flex-col justify-between shadow-sm">
+                    <h4 class="font-bold text-lg text-slate-800 border-b pb-2 flex justify-between">
+                        <span>Experimental I-V Characteristic Curve</span>
+                        <span id="lab-points-count" class="text-xs text-slate-500 font-mono">0 points plotted</span>
+                    </h4>
+
+                    <!-- SVG Graph Grid -->
+                    <div class="border rounded-xl p-4 bg-slate-950 flex items-center justify-center relative">
+                        <svg width="450" height="230" viewBox="0 0 450 230" id="svg-lab-graph" class="overflow-visible w-full max-w-[450px]">
+                            <!-- Grid lines -->
+                            <!-- y axis (Current: 0 to 1.2 A) -->
+                            <line x1="50" y1="180" x2="420" y2="180" stroke="#334155" stroke-width="1.5" />
+                            <line x1="50" y1="145" x2="420" y2="145" stroke="#1e293b" />
+                            <line x1="50" y1="110" x2="420" y2="110" stroke="#1e293b" />
+                            <line x1="50" y1="75" x2="420" y2="75" stroke="#1e293b" />
+                            <line x1="50" y1="40" x2="420" y2="40" stroke="#1e293b" />
+
+                            <!-- x axis (Volume: 0 to 12.0 V) -->
+                            <line x1="50" y1="40" x2="50" y2="180" stroke="#334155" stroke-width="1.5" />
+                            <line x1="142.5" y1="40" x2="142.5" y2="180" stroke="#1e293b" />
+                            <line x1="235" y1="40" x2="235" y2="180" stroke="#1e293b" />
+                            <line x1="327.5" y1="40" x2="327.5" y2="180" stroke="#1e293b" />
+                            <line x1="420" y1="40" x2="420" y2="180" stroke="#1e293b" />
+
+                            <!-- Grid labels -->
+                            <text x="45" y="183" font-size="8" text-anchor="end" fill="#94a3b8">0.00</text>
+                            <text x="45" y="148" font-size="8" text-anchor="end" fill="#94a3b8">0.30</text>
+                            <text x="45" y="113" font-size="8" text-anchor="end" fill="#94a3b8">0.60</text>
+                            <text x="45" y="78" font-size="8" text-anchor="end" fill="#94a3b8">0.90</text>
+                            <text x="45" y="43" font-size="8" text-anchor="end" fill="#94a3b8">1.20</text>
+
+                            <text x="50" y="193" font-size="8" text-anchor="middle" fill="#94a3b8">0.0</text>
+                            <text x="142.5" y="193" font-size="8" text-anchor="middle" fill="#94a3b8">3.0</text>
+                            <text x="235" y="193" font-size="8" text-anchor="middle" fill="#94a3b8">6.0</text>
+                            <text x="327.5" y="193" font-size="8" text-anchor="middle" fill="#94a3b8">9.0</text>
+                            <text x="420" y="193" font-size="8" text-anchor="middle" fill="#94a3b8">12.0</text>
+
+                            <!-- Axes titles -->
+                            <text x="235" y="210" font-size="9" font-weight="bold" text-anchor="middle" fill="#cbd5e1">Voltage V (V)</text>
+                            <text x="15" y="110" font-size="9" font-weight="bold" text-anchor="middle" fill="#cbd5e1" transform="rotate(-90 15 110)">Current I (A)</text>
+
+                            <!-- Graph Live Renderings -->
+                            <g id="svg-lab-best-fit"></g>
+                            <g id="svg-lab-dots"></g>
+                        </svg>
+                    </div>
+
+                    <!-- Real-time Mathematical Analysis Block -->
+                    <div class="bg-cyan-50 border border-cyan-200 p-4 rounded-xl space-y-2 text-xs">
+                        <h5 class="font-bold text-cyan-950">Dynamic Experimental Analysis</h5>
+                        <div class="grid grid-cols-2 gap-2 font-mono">
+                            <div>Best-Fit Gradient ($m$): <span id="lab-calc-slope" class="font-extrabold text-cyan-700">0.0200 A/V</span></div>
+                            <div>Calculated Resistance ($R = 1/m$): <span id="lab-calc-r" class="font-extrabold text-cyan-700">50.0 Ω</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Experimental Data Logs -->
+            <div class="bg-white rounded-xl border border-slate-200 p-6 overflow-x-auto space-y-3 shadow-sm">
+                <h3 class="font-bold text-slate-800 text-sm">Recorded Observations Log Table</h3>
+                <table class="w-full text-xs text-left border-collapse" id="tbl-lab-logs">
+                    <thead>
+                        <tr class="bg-slate-100 border-b border-slate-200 text-slate-600">
+                            <th class="p-2 border">Run No.</th>
+                            <th class="p-2 border">Voltage $V$ (V)</th>
+                            <th class="p-2 border text-right">Current $I$ (A)</th>
+                            <th class="p-2 border text-right">Calculated $R = V/I$ (Ω)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="lab-tbl-body" class="divide-y divide-slate-100 font-mono">
+                        <tr id="lab-empty-row"><td colspan="4" class="p-4 text-center text-slate-400 italic">No experimental runs recorded. Adjust Voltage and click "Record Point".</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 4: Geometrical Resistivity -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-cyan-200 pb-2">4. Geometrical Resistivity ($\rho$)</h2>
+            <p class="text-sm">
+                The resistance ($R$) of a uniform conductor depends on its physical dimensions (length $L$ and cross-sectional area $A$) and its material composition.
+            </p>
+            <div class="derivation-block space-y-2 text-sm font-sans">
+                <div>• Resistance is **directly proportional** to length ($R \propto L$): longer wires offer more opportunities for electron collisions.</div>
+                <div>• Resistance is **inversely proportional** to cross-sectional area ($R \propto \frac{1}{A}$): wider wires offer more parallel paths for current flow.</div>
+                <div>Combining these proportionalities introduces the material property **resistivity ($\rho$)**:</div>
+                <div class="text-center font-bold text-indigo-950 text-xl py-3 border-y border-slate-200">
+                    $$R = \rho \frac{L}{A} \implies \rho = \frac{R A}{L}$$
+                </div>
+                <div class="text-xs text-slate-500 mt-2 text-center">
+                    Where resistivity $\rho$ is measured in Ohm-meters ($\Omega\text{ m}$). Resistivity is independent of the shape or size, depending solely on the material and its temperature.
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Virtual Laboratory: Resistivity of a Copper Wire -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-cyan-200 pb-2">5. Virtual Laboratory: Resistivity of a Copper Wire</h2>
+            <p class="text-sm">
+                In this virtual laboratory, you can investigate how the resistance ($R$) of a uniform copper wire scales geometrically with its length ($L$). Select a wire gauge size (SWG), adjust the contact slider to vary the length of active wire on the bench, and click <strong>Record Point</strong>. The applet will plot your data points elastically on the $R\text{-}L$ plane and perform a linear regression passing through the origin ($R = m \cdot L$) where the gradient $m = \frac{\rho}{A}$, letting us extract the experimental resistivity ($\rho = m \cdot A$) of copper in real time!
+            </p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Left: Physical Apparatus Board (5 cols) -->
+                <div class="canvas-container h-[460px] flex flex-col justify-between p-4 bg-slate-900 lg:col-span-5">
+                    <div class="flex justify-between items-center text-white text-xs font-mono bg-black/40 p-2 rounded">
+                        <div>Material: <span class="text-amber-400 font-bold">Pure Copper</span></div>
+                        <div>True Resistivity: <span class="text-yellow-400 font-bold">1.72e-8 Ω m</span></div>
+                    </div>
+
+                    <!-- Slide Bench SVG representation -->
+                    <div class="relative w-full h-44 flex items-center justify-center bg-slate-950 rounded-xl border border-slate-800 overflow-hidden">
+                        <svg width="260" height="150" viewBox="0 0 260 150" class="overflow-visible">
+                            <!-- Ohmmeter box -->
+                            <rect x="30" y="10" width="80" height="40" fill="#1e293b" stroke="#cbd5e1" rx="4" />
+                            <rect x="36" y="16" width="68" height="18" fill="#020617" rx="2" />
+                            <text x="70" y="29" font-family="monospace" font-size="11" font-weight="bold" fill="#22d3ee" id="svg-resis-ohmmeter">0.000 Ω</text>
+                            <text x="32" y="46" font-size="6" fill="#94a3b8">Virtual Digital Ohmmeter</text>
+
+                            <!-- Calibration bench line ruler -->
+                            <rect x="20" y="110" width="220" height="15" fill="#334155" stroke="#475569" />
+                            <!-- Graduation marks -->
+                            <line x1="20" y1="110" x2="20" y2="125" stroke="#cbd5e1" stroke-width="1.5" />
+                            <text x="20" y="137" font-size="7" fill="#94a3b8" text-anchor="middle">0.0m</text>
+                            <line x1="130" y1="110" x2="130" y2="125" stroke="#cbd5e1" stroke-width="1.5" />
+                            <text x="130" y="137" font-size="7" fill="#94a3b8" text-anchor="middle">1.0m</text>
+                            <line x1="240" y1="110" x2="240" y2="125" stroke="#cbd5e1" stroke-width="1.5" />
+                            <text x="240" y="137" font-size="7" fill="#94a3b8" text-anchor="middle">2.0m</text>
+
+                            <!-- Copper wire (thickens slightly depending on gauge SWG) -->
+                            <line x1="20" y1="103" x2="240" y2="103" id="svg-resis-wire" stroke="#b45309" stroke-width="2.5" />
+
+                            <!-- Connecting lead wire 1 (Black, from Ohmmeter left to wire left) -->
+                            <path d="M 45 42 L 15 42 Q 10 70 20 103" fill="none" stroke="#1e293b" stroke-width="1.5" />
+
+                            <!-- Sliding Contact probe clip (moves horizontally with slider length) -->
+                            <g id="svg-resis-probe" transform="translate(130, 103)">
+                                <polygon points="0,0 -4,-12 4,-12" fill="#ef4444" />
+                                <circle cx="0" cy="-12" r="3.5" fill="#ef4444" />
+                                <!-- Red connecting lead wire 2 (Ohmmeter right to probe) -->
+                                <path id="svg-resis-red-wire" d="M -35 -63 Q -10 -30 0 -12" fill="none" stroke="#ef4444" stroke-width="1.5" transform="translate(0, 0)" />
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Controls -->
+                    <div class="grid grid-cols-1 gap-2 text-white text-xs font-sans">
+                        <div class="flex justify-between items-center gap-2">
+                            <span class="text-slate-300 font-semibold">Wire Gauge (SWG):</span>
+                            <div class="flex gap-1 flex-1 justify-end">
+                                <button onclick="setResisSWG(36)" id="btn-swg-36" class="px-2 py-1 bg-slate-800 rounded border border-slate-700">SWG 36</button>
+                                <button onclick="setResisSWG(40)" id="btn-swg-40" class="px-2 py-1 bg-cyan-600 rounded border border-cyan-500 font-bold">SWG 40</button>
+                                <button onclick="setResisSWG(44)" id="btn-swg-44" class="px-2 py-1 bg-slate-800 rounded border border-slate-700">SWG 44</button>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-slate-300 font-semibold mb-1 flex justify-between">
+                                <span>Wire Length ($L$):</span>
+                                <span id="slider-resis-l-lbl" class="text-cyan-400 font-bold">1.00 m</span>
+                            </label>
+                            <input type="range" id="slider-resis-l" min="0.10" max="2.00" step="0.05" value="1.00" class="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer" oninput="updateResisSimulation()">
+                        </div>
+                        <div class="flex gap-2">
+                            <button onclick="recordResisPoint()" class="flex-1 bg-cyan-600 hover:bg-cyan-700 text-white font-bold py-2 rounded text-center text-xs transition">Record Point</button>
+                            <button onclick="clearResisData()" class="flex-1 bg-slate-700 hover:bg-slate-600 text-white font-bold py-2 rounded text-center text-xs transition">Clear Data</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Auto-Plotting R vs L Graph (7 cols) -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 lg:col-span-7 h-[460px] flex flex-col justify-between shadow-sm">
+                    <h4 class="font-bold text-lg text-slate-800 border-b pb-2 flex justify-between">
+                        <span>Experimental R-L Characteristic Curve</span>
+                        <span id="resis-points-count" class="text-xs text-slate-500 font-mono">0 points plotted</span>
+                    </h4>
+
+                    <!-- SVG Graph Grid -->
+                    <div class="border rounded-xl p-4 bg-slate-950 flex items-center justify-center relative">
+                        <svg width="450" height="230" viewBox="0 0 450 230" id="svg-resis-graph" class="overflow-visible w-full max-w-[450px]">
+                            <!-- Grid lines -->
+                            <!-- y axis (Resistance: 0 to 8.0 Ohms) -->
+                            <line x1="50" y1="180" x2="420" y2="180" stroke="#334155" stroke-width="1.5" />
+                            <line x1="50" y1="145" x2="420" y2="145" stroke="#1e293b" />
+                            <line x1="50" y1="110" x2="420" y2="110" stroke="#1e293b" />
+                            <line x1="50" y1="75" x2="420" y2="75" stroke="#1e293b" />
+                            <line x1="50" y1="40" x2="420" y2="40" stroke="#1e293b" />
+
+                            <!-- x axis (Length: 0 to 2.0 m) -->
+                            <line x1="50" y1="40" x2="50" y2="180" stroke="#334155" stroke-width="1.5" />
+                            <line x1="142.5" y1="40" x2="142.5" y2="180" stroke="#1e293b" />
+                            <line x1="235" y1="40" x2="235" y2="180" stroke="#1e293b" />
+                            <line x1="327.5" y1="40" x2="327.5" y2="180" stroke="#1e293b" />
+                            <line x1="420" y1="40" x2="420" y2="180" stroke="#1e293b" />
+
+                            <!-- Grid labels -->
+                            <text x="45" y="183" font-size="8" text-anchor="end" fill="#94a3b8">0.0</text>
+                            <text x="45" y="148" font-size="8" text-anchor="end" fill="#94a3b8">2.0</text>
+                            <text x="45" y="113" font-size="8" text-anchor="end" fill="#94a3b8">4.0</text>
+                            <text x="45" y="78" font-size="8" text-anchor="end" fill="#94a3b8">6.0</text>
+                            <text x="45" y="43" font-size="8" text-anchor="end" fill="#94a3b8">8.0</text>
+
+                            <text x="50" y="193" font-size="8" text-anchor="middle" fill="#94a3b8">0.0</text>
+                            <text x="142.5" y="193" font-size="8" text-anchor="middle" fill="#94a3b8">0.5</text>
+                            <text x="235" y="193" font-size="8" text-anchor="middle" fill="#94a3b8">1.0</text>
+                            <text x="327.5" y="193" font-size="8" text-anchor="middle" fill="#94a3b8">1.5</text>
+                            <text x="420" y="193" font-size="8" text-anchor="middle" fill="#94a3b8">2.0</text>
+
+                            <!-- Axes titles -->
+                            <text x="235" y="210" font-size="9" font-weight="bold" text-anchor="middle" fill="#cbd5e1">Length L (m)</text>
+                            <text x="15" y="110" font-size="9" font-weight="bold" text-anchor="middle" fill="#cbd5e1" transform="rotate(-90 15 110)">Resistance R (Ω)</text>
+
+                            <!-- Graph Live Renderings -->
+                            <g id="svg-resis-best-fit"></g>
+                            <g id="svg-resis-dots"></g>
+                        </svg>
+                    </div>
+
+                    <!-- Real-time Mathematical Analysis Block -->
+                    <div class="bg-cyan-50 border border-cyan-200 p-4 rounded-xl space-y-1.5 text-xs">
+                        <h5 class="font-bold text-cyan-950">Dynamic Experimental Analysis</h5>
+                        <div class="grid grid-cols-2 gap-2 font-mono">
+                            <div>Slope ($m = R/L$): <span id="resis-calc-slope" class="font-extrabold text-cyan-700">-- Ω/m</span></div>
+                            <div>Derived Resistivity ($\rho_{\text{exp}}$): <span id="resis-calc-rho" class="font-extrabold text-cyan-700">-- Ω m</span></div>
+                        </div>
+                        <div class="text-[10px] text-slate-500 font-semibold flex justify-between border-t pt-1.5 mt-1">
+                            <span>Target: $1.72 \times 10^{-8}\ \Omega\text{ m}$</span>
+                            <span>Discrepancy: <span id="resis-error" class="font-bold text-slate-700">--</span></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Experimental Data Logs -->
+            <div class="bg-white rounded-xl border border-slate-200 p-6 overflow-x-auto space-y-3 shadow-sm">
+                <h3 class="font-bold text-slate-800 text-sm">Recorded Observations Log Table</h3>
+                <table class="w-full text-xs text-left border-collapse" id="tbl-resis-logs">
+                    <thead>
+                        <tr class="bg-slate-100 border-b border-slate-200 text-slate-600">
+                            <th class="p-2 border">Run No.</th>
+                            <th class="p-2 border">Length $L$ (m)</th>
+                            <th class="p-2 border">Cross Section Area $A$ (m²)</th>
+                            <th class="p-2 border text-right">Measured Resistance $R$ (Ω)</th>
+                            <th class="p-2 border text-right">Point Resistivity $\rho$ (Ω m)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resis-tbl-body" class="divide-y divide-slate-100 font-mono">
+                        <tr id="resis-empty-row"><td colspan="5" class="p-4 text-center text-slate-400 italic">No experimental runs recorded. Adjust wire length and click "Record Point".</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Section 6: Worked Examples -->
+        <section class="space-y-6">
+            <h2 class="text-2xl font-bold border-b-2 border-cyan-200 pb-2">6. Worked Examples</h2>
+
+            <!-- Worked Example 1 (Aluminium block from slides) -->
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                <span class="bg-cyan-100 text-cyan-800 text-xs px-2 py-1 rounded font-bold">Worked Example 1: Resistance of an Aluminium Block</span>
+                <p class="text-sm text-slate-700 font-semibold mt-2">
+                    Question: A uniform block of Aluminium has a length of $15.0\text{ cm}$, a width of $0.60\text{ mm}$, and a thickness of $12.0\text{ mm}$. Calculate its resistance if Aluminium has a resistivity of $\rho = 2.80 \times 10^{-8}\ \Omega\text{m}$.
+                </p>
+                <div class="derivation-block text-xs space-y-2 font-serif">
+                    <p class="font-bold font-sans text-slate-900">Step-by-step Solution:</p>
+                    <p><b>Step 1: Convert all dimensions to S.I. units (meters)</b><br>
+                    $$L = 15.0\text{ cm} = 0.15\text{ m}$$<br>
+                    $$\text{Width } w = 0.60\text{ mm} = 6.0 \times 10^{-4}\text{ m}$$<br>
+                    $$\text{Thickness } t = 12.0\text{ mm} = 1.2 \times 10^{-2}\text{ m}$$</p>
+
+                    <p><b>Step 2: Calculate the cross-sectional area ($A$)</b><br>
+                    $$A = w \times t = (6.0 \times 10^{-4}\text{ m}) \times (1.2 \times 10^{-2}\text{ m}) = 7.20 \times 10^{-6}\text{ m}^2$$</p>
+
+                    <p><b>Step 3: Solve for resistance ($R$) using the resistivity equation</b><br>
+                    $$R = \rho \frac{L}{A}$$<br>
+                    $$R = (2.80 \times 10^{-8}\ \Omega\text{m}) \times \frac{0.15\text{ m}}{7.20 \times 10^{-6}\text{ m}^2}$$<br>
+                    $$R = 2.80 \times 10^{-8} \times 20833.33 \approx \mathbf{5.83 \times 10^{-4}\ \Omega} \quad (0.583\text{ m}\Omega).$$</p>
+                </div>
+            </div>
+
+            <!-- Worked Example 2 (Thermistor Conduction) -->
+            <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm space-y-3">
+                <span class="bg-cyan-100 text-cyan-800 text-xs px-2 py-1 rounded font-bold">Worked Example 2: Ohmic Conductor Graphing</span>
+                <p class="text-sm text-slate-700 font-semibold mt-2">
+                    Question: An Ohmic wire carries a current of $0.40\text{ A}$ when connected to a potential difference of $1.01\text{ V}$. Calculate the wire's resistance, and determine the current when the potential difference is increased to $2.50\text{ V}$.
+                </p>
+                <div class="derivation-block text-xs space-y-2 font-serif">
+                    <p class="font-bold font-sans text-slate-900">Step-by-step Solution:</p>
+                    <p><b>Step 1: Calculate the resistance using Ohm's Law</b><br>
+                    $$R = \frac{V}{I} = \frac{1.01\text{ V}}{0.40\text{ A}} \approx \mathbf{2.525\ \Omega}$$</p>
+
+                    <p><b>Step 2: Calculate the new current since the resistance is constant (Ohmic)</b><br>
+                    $$I_{\text{new}} = \frac{V_{\text{new}}}{R} = \frac{2.50\text{ V}}{2.525\ \Omega} \approx \mathbf{0.99\text{ A}} \quad (\text{or } 1.0\text{ A with rounding}).$$</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 7: Calculation Challenges -->
+        <section class="space-y-10">
+            <h2 class="text-3xl font-bold text-center text-cyan-950 pt-8">6. Calculation Challenges</h2>
+
+            <!-- Challenge 1 -->
+            <div class="bg-white p-8 rounded-2xl shadow-md border border-slate-200">
+                <div class="flex items-start justify-between mb-4 border-b pb-2">
+                    <h3 class="text-xl font-bold text-cyan-900">Task 1: The Aluminium Block</h3>
+                    <span class="text-slate-400 font-mono text-sm">[4 Marks]</span>
+                </div>
+                <p class="mb-4 text-sm leading-relaxed">
+                    A uniform block of Aluminium has a length of $20.0\text{ cm}$ with a width of $0.50\text{ mm}$ and a thickness of $15.0\text{ mm}$. Aluminium has a resistivity of $\rho = 2.80 \times 10^{-8}\ \Omega\text{m}$.
+                </p>
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <p class="font-bold text-sm">Calculate the resistance of this Aluminium block. (Report in milliohms, $\text{m}\Omega$). [4 marks]</p>
+                        <div class="flex gap-4 items-center mt-1">
+                            <input type="number" id="task1-input" class="p-2 border border-slate-300 rounded-lg w-48 outline-none focus:ring-2 focus:ring-cyan-500" placeholder="Resistance" step="0.01">
+                            <span class="text-slate-500 text-sm">m$\Omega$</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex gap-4">
+                    <button onclick="checkTask1()" class="bg-cyan-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-cyan-700 transition">Check Answer</button>
+                    <button onclick="toggleSolution('sol-1')" class="bg-slate-100 text-slate-700 px-6 py-2 rounded-lg font-bold hover:bg-slate-200">Show Full Solution</button>
+                </div>
+                <p id="msg-task-1" class="mt-4 font-medium"></p>
+                <div id="sol-1" class="hidden mt-4 p-6 bg-slate-50 border-l-4 border-cyan-500 rounded text-sm space-y-4">
+                    <strong>Step-by-step Solution:</strong><br>
+                    <p><b>Step 1: Convert all dimensions to meters</b><br>
+                    $$L = 0.20\text{ m}$$<br>
+                    $$w = 5.0 \times 10^{-4}\text{ m}$$<br>
+                    $$t = 1.5 \times 10^{-2}\text{ m}$$</p>
+                    
+                    <p><b>Step 2: Calculate cross-sectional area ($A$)</b><br>
+                    $$A = w \times t = 5.0 \times 10^{-4} \times 1.5 \times 10^{-2} = 7.50 \times 10^{-6}\text{ m}^2$$</p>
+
+                    <p><b>Step 3: Solve for resistance ($R$) and convert to $\text{m}\Omega$</b><br>
+                    $$R = \rho \frac{L}{A} = 2.80 \times 10^{-8} \times \frac{0.20}{7.50 \times 10^{-6}}$$<br>
+                    $$R \approx 7.467 \times 10^{-4}\ \Omega = \mathbf{0.75\text{ m}\Omega} \quad (0.747\text{ m}\Omega).$$</p>
+                </div>
+            </div>
+
+            <!-- Challenge 2 -->
+            <div class="bg-white p-8 rounded-2xl shadow-md border border-slate-200">
+                <div class="flex items-start justify-between mb-4 border-b pb-2">
+                    <h3 class="text-xl font-bold text-cyan-900">Task 2: Copper Wire Resistivity Scaling</h3>
+                    <span class="text-slate-400 font-mono text-sm">[6 Marks]</span>
+                </div>
+                <p class="mb-4 text-sm leading-relaxed">
+                    A uniform copper wire of length $L = 20.0\text{ m}$ has a cross-sectional area of $A = 2.0 \times 10^{-6}\text{ m}^2$. Copper has an electrical resistivity of $\rho = 1.70 \times 10^{-8}\ \Omega\text{m}$.
+                </p>
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <p class="font-bold text-sm">Calculate the electrical resistance of this copper wire. [6 marks]</p>
+                        <div class="flex gap-4 items-center mt-1">
+                            <input type="number" id="task2-input" class="p-2 border border-slate-300 rounded-lg w-48 outline-none focus:ring-2 focus:ring-cyan-500" placeholder="Resistance" step="0.01">
+                            <span class="text-slate-500 text-sm">$\Omega$</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex gap-4">
+                    <button onclick="checkTask2()" class="bg-cyan-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-cyan-700 transition">Check Answer</button>
+                    <button onclick="toggleSolution('sol-2')" class="bg-slate-100 text-slate-700 px-6 py-2 rounded-lg font-bold hover:bg-slate-200">Show Full Solution</button>
+                </div>
+                <p id="msg-task-2" class="mt-4 font-medium"></p>
+                <div id="sol-2" class="hidden mt-4 p-6 bg-slate-50 border-l-4 border-cyan-500 rounded text-sm space-y-4">
+                    <strong>Step-by-step Solution:</strong><br>
+                    <p><b>Step 1: Identify the given values</b><br>
+                    Length $L = 20.0\text{ m}$<br>
+                    Area $A = 2.0 \times 10^{-6}\text{ m}^2$<br>
+                    Resistivity $\rho = 1.70 \times 10^{-8}\ \Omega\text{m}$</p>
+                    
+                    <p><b>Step 2: Apply the resistivity equation</b><br>
+                    $$R = \rho \frac{L}{A}$$<br>
+                    $$R = (1.70 \times 10^{-8}\ \Omega\text{m}) \times \frac{20.0\text{ m}}{2.0 \times 10^{-6}\text{ m}^2}$$<br>
+                    $$R = 1.70 \times 10^{-8} \times 10^7 = \mathbf{0.17\ \Omega}.$$</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Knowledge Check (MCQs) -->
+        <section class="space-y-8 bg-cyan-50/30 p-8 rounded-3xl border border-cyan-100">
+            <h2 class="text-3xl font-bold text-indigo-900 border-b-2 border-cyan-200 pb-2">Quick Knowledge Check</h2>
+            <div id="quiz-container" class="space-y-8">
+                <!-- Q1 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">1. On a microscopic scale, what physical mechanism is directly responsible for electrical resistance in a metal conductor?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(1, 'B', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-cyan-50 transition quiz-opt-1">A: Repulsion between adjacent drifting free electrons.</button>
+                        <button onclick="checkMCQ(1, 'B', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-cyan-50 transition quiz-opt-1">B: Inelastic scattering collisions of free electrons with the vibrating positive lattice cations.</button>
+                        <button onclick="checkMCQ(1, 'C', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-cyan-50 transition quiz-opt-1">C: Complete annihilation of charge carriers at zero-point boundaries.</button>
+                    </div>
+                    <p id="feedback-1" class="hidden font-medium text-sm"></p>
+                </div>
+
+                <!-- Q2 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">2. How does the electrical resistance of a typical Negative Temperature Coefficient (NTC) thermistor change as its temperature increases?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(2, 'B', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-cyan-50 transition quiz-opt-2">A: It increases, because lattice vibrations increase collision frequency.</button>
+                        <button onclick="checkMCQ(2, 'B', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-cyan-50 transition quiz-opt-2">B: It decreases exponentially, as thermal energy ruptures covalent bonds, freeing a massive number of valence charge carriers.</button>
+                        <button onclick="checkMCQ(2, 'C', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-cyan-50 transition quiz-opt-2">C: It remains completely constant.</button>
+                    </div>
+                    <p id="feedback-2" class="hidden font-medium text-sm"></p>
+                </div>
+
+                <!-- Q3 (REPLACED WITH CONCEPTUAL GEOMETRICAL STRETCHING QUESTION) -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">3. If a uniform metallic wire of resistance $R$ is stretched to twice its original length while preserving its total volume, what is its new electrical resistance?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(3, 'A', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-cyan-50 transition quiz-opt-3">A: It remains completely unchanged because resistivity is a constant material property.</button>
+                        <button onclick="checkMCQ(3, 'B', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-cyan-50 transition quiz-opt-3">B: It increases to four times the original value ($4R$) because the length doubles and the cross-sectional area is halved.</button>
+                        <button onclick="checkMCQ(3, 'C', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-cyan-50 transition quiz-opt-3">C: It doubles ($2R$) because resistance is only directly proportional to length.</button>
+                    </div>
+                    <p id="feedback-3" class="hidden font-medium text-sm"></p>
+                </div>
+
+                <!-- Q4 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">4. Which of the following statements correctly distinguishes between electrical resistance ($R$) and resistivity ($\rho$)?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(4, 'A', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-cyan-50 transition quiz-opt-4">A: Resistance is an intrinsic material property, whereas resistivity changes depending on the length and area of the wire.</button>
+                        <button onclick="checkMCQ(4, 'B', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-cyan-50 transition quiz-opt-4">B: Resistance is a bulk geometric property depending on the size and shape of the component, whereas resistivity is an intrinsic property dependent solely on material composition and temperature.</button>
+                        <button onclick="checkMCQ(4, 'C', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-cyan-50 transition quiz-opt-4">C: Both resistance and resistivity scale linearly with length, but only resistivity increases when the temperature of a metal drops.</button>
+                    </div>
+                    <p id="feedback-4" class="hidden font-medium text-sm"></p>
+                </div>
+
+                <!-- Q5 -->
+                <div class="space-y-3">
+                    <p class="font-bold text-lg">5. For a standard filament lamp, why does the resistance of the tungsten wire increase at higher operating currents?</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <button onclick="checkMCQ(5, 'A', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-cyan-50 transition quiz-opt-5">A: The high current decreases the electric field strength, causing electrons to drift more slowly.</button>
+                        <button onclick="checkMCQ(5, 'B', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-cyan-50 transition quiz-opt-5">B: The increased current causes a rise in temperature, making lattice cations vibrate more vigorously, which increases electron scattering collisions.</button>
+                        <button onclick="checkMCQ(5, 'C', this)" class="p-3 text-left bg-white border border-slate-200 rounded-xl hover:bg-cyan-50 transition quiz-opt-5">C: The number of delocalized valence electrons per unit volume drops sharply due to thermal recombination.</button>
+                    </div>
+                    <p id="feedback-5" class="hidden font-medium text-sm"></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-950 text-cyan-200 py-12 px-6 text-center text-sm border-t border-cyan-950">
+        <p>&copy; 2026 Electrical Resistance Module. Geometrical structures and equations formatted in standard LaTeX.</p>
+    </footer>
+
+    <script>
+        // --- Simulation D: Ohm's Law Experiment ---
+        let labTrueR = 50.0; // Ohms
+        let labV = 6.0;      // Volts
+        let labI = 0.12;     // Amperes
+        let labPoints = [];  // Array of {v: , i: }
+
+        function setTrueResistor(val) {
+            labTrueR = val;
+            const trueRLbl = document.getElementById('lbl-true-r');
+            if (trueRLbl) trueRLbl.innerText = val.toFixed(1) + ' Ω';
+            
+            // Adjust active styles of resistor buttons
+            const r10 = document.getElementById('btn-r-10');
+            const r50 = document.getElementById('btn-r-50');
+            const r100 = document.getElementById('btn-r-100');
+            
+            if (r10 && r50 && r100) {
+                [r10, r50, r100].forEach(btn => btn.className = "px-2 py-1 bg-slate-800 rounded border border-slate-700");
+                const activeBtn = document.getElementById('btn-r-' + val);
+                if (activeBtn) activeBtn.className = "px-2 py-1 bg-cyan-600 rounded border border-cyan-500 font-bold";
+            }
+            
+            clearLabData();
+        }
+
+        function updateLabSimulation() {
+            const vSlider = document.getElementById('slider-lab-v');
+            if (!vSlider) return;
+
+            labV = parseFloat(vSlider.value);
+            
+            const vLbl = document.getElementById('slider-lab-v-lbl');
+            const powerVal = document.getElementById('svg-power-val');
+            if (vLbl) vLbl.innerText = labV.toFixed(2) + ' V';
+            if (powerVal) powerVal.textContent = labV.toFixed(1) + ' V';
+            
+            // I = V/R
+            // Add tiny fluctuations to show live noise
+            const noise = 1.0 + (Math.random() - 0.5) * 0.008;
+            labI = (labV / labTrueR) * (labV > 0 ? noise : 0);
+        }
+
+        function recordLabPoint() {
+            // Calculate a reading with slightly more persistent measurement noise (+- 1.5%)
+            const noise = 1.0 + (Math.random() - 0.5) * 0.02;
+            const measuredI = (labV / labTrueR) * (labV > 0 ? noise : 0);
+            
+            // Prevent duplicate records for the exact same voltage
+            labPoints = labPoints.filter(p => Math.abs(p.v - labV) > 0.01);
+            
+            labPoints.push({ v: labV, i: measuredI });
+            labPoints.sort((a,b) => a.v - b.v);
+            
+            updateLabTable();
+            recalculateLabRegression();
+        }
+
+        function updateLabTable() {
+            const tbody = document.getElementById('lab-tbl-body');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+            
+            if (labPoints.length === 0) {
+                tbody.innerHTML = `<tr id="lab-empty-row"><td colspan="4" class="p-4 text-center text-slate-400 italic">No experimental runs recorded. Adjust Voltage and click "Record Point".</td></tr>`;
+                return;
+            }
+            
+            labPoints.forEach((p, idx) => {
+                const calculatedR = p.v > 0 ? (p.v / p.i).toFixed(1) + ' Ω' : 'N/A';
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50 border-b";
+                tr.innerHTML = `
+                    <td class="p-2 border font-mono">${idx + 1}</td>
+                    <td class="p-2 border font-mono">${p.v.toFixed(2)} V</td>
+                    <td class="p-2 border font-mono text-right">${p.i.toFixed(3)} A</td>
+                    <td class="p-2 border font-mono text-right">${calculatedR}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function clearLabData() {
+            labPoints = [];
+            updateLabTable();
+            recalculateLabRegression();
+        }
+
+        function recalculateLabRegression() {
+            const pointsCount = document.getElementById('lab-points-count');
+            if (!pointsCount) return;
+            const numPts = labPoints.length;
+            pointsCount.innerText = `${numPts} point${numPts !== 1 ? 's' : ''} plotted`;
+            
+            let slope = null;
+            
+            // Fit line passing through origin (I = m * V)
+            // m = sum(V * I) / sum(V^2)
+            if (numPts >= 1) {
+                let sumVI = 0;
+                let sumVV = 0;
+                for (let i = 0; i < numPts; i++) {
+                    const v = labPoints[i].v;
+                    const iVal = labPoints[i].i;
+                    sumVI += v * iVal;
+                    sumVV += v * v;
+                }
+                if (sumVV > 0) {
+                    slope = sumVI / sumVV;
+                }
+            }
+            
+            const slopeEl = document.getElementById('lab-calc-slope');
+            const rEl = document.getElementById('lab-calc-r');
+            
+            if (slope !== null) {
+                slopeEl.innerText = slope.toFixed(4) + " A/V";
+                const calculatedR = 1 / slope;
+                rEl.innerText = calculatedR.toFixed(1) + " Ω";
+            } else {
+                slopeEl.innerText = "0.0000 A/V";
+                rEl.innerText = "N/A";
+            }
+            
+            drawLabGraph(slope);
+        }
+
+        function drawLabGraph(slope) {
+            const dotGrp = document.getElementById('svg-lab-dots');
+            const lineGrp = document.getElementById('svg-lab-best-fit');
+            if (!dotGrp || !lineGrp) return;
+            
+            dotGrp.innerHTML = '';
+            lineGrp.innerHTML = '';
+            
+            // X-axis limit: 0 to 12.0 V -> maps to width 50 to 420 px
+            // Y-axis limit: 0 to 1.20 A -> maps to height 180 down to 40 px
+            const mapX = (v) => 50 + (v / 12.0) * 370;
+            const mapY = (iVal) => 180 - (iVal / 1.20) * 140;
+            
+            // Plot Regression Line
+            if (slope !== null) {
+                const startX = 0;
+                const startY = 0;
+                const endX = 12.0;
+                const endY = slope * endX;
+                
+                const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+                line.setAttribute('x1', mapX(startX));
+                line.setAttribute('y1', mapY(startY));
+                line.setAttribute('x2', mapX(endX));
+                line.setAttribute('y2', mapY(endY));
+                line.setAttribute('stroke', '#06b6d4');
+                line.setAttribute('stroke-width', '2');
+                line.setAttribute('stroke-dasharray', '3');
+                lineGrp.appendChild(line);
+            }
+            
+            // Plot Dots
+            labPoints.forEach(p => {
+                const cx = mapX(p.v);
+                const cy = mapY(p.i);
+                
+                if (cx >= 50 && cx <= 420 && cy >= 40 && cy <= 180) {
+                    const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                    circle.setAttribute('cx', cx);
+                    circle.setAttribute('cy', cy);
+                    circle.setAttribute('r', '5');
+                    circle.setAttribute('fill', '#fbbf24');
+                    circle.setAttribute('stroke', '#1e293b');
+                    circle.setAttribute('stroke-width', '1.5');
+                    dotGrp.appendChild(circle);
+                }
+            });
+        }
+
+        // --- Simulation E: Resistivity Experiment of Copper Wire ---
+        let resisL = 1.00;       // active length of wire in meters
+        let resisSWG = 40;       // active gauge selected
+        let resisArea = 1.17e-8; // m² (Default SWG 40)
+        let resisR = 1.47;       // active measured resistance in Ohms
+        let resisPoints = [];    // array of recorded {l: , r: , a: }
+        const trueCopperRho = 1.72e-8; // Ω m
+
+        // SWG properties reference
+        const swgProperties = {
+            36: { d: 0.193e-3, a: 2.93e-8 }, // d = 0.193mm, A = 2.93e-8 m²
+            40: { d: 0.122e-3, a: 1.17e-8 }, // d = 0.122mm, A = 1.17e-8 m²
+            44: { d: 0.081e-3, a: 5.15e-9 }  // d = 0.081mm, A = 5.15e-9 m²
+        };
+
+        function setResisSWG(swg) {
+            if (swgProperties[swg]) {
+                resisSWG = swg;
+                resisArea = swgProperties[swg].a;
+
+                // Adjust active class styles of buttons
+                const btn36 = document.getElementById('btn-swg-36');
+                const btn40 = document.getElementById('btn-swg-40');
+                const btn44 = document.getElementById('btn-swg-44');
+                
+                if (btn36 && btn40 && btn44) {
+                    [btn36, btn40, btn44].forEach(btn => btn.className = "px-2 py-1 bg-slate-800 rounded border border-slate-700");
+                    const activeBtn = document.getElementById('btn-swg-' + swg);
+                    if (activeBtn) activeBtn.className = "px-2 py-1 bg-cyan-600 rounded border border-cyan-500 font-bold";
+                }
+
+                // Adjust visual wire thickness
+                const wireLine = document.getElementById('svg-resis-wire');
+                if (wireLine) {
+                    let thick = 1.5;
+                    if (swg === 36) thick = 3.5;
+                    else if (swg === 40) thick = 2.2;
+                    wireLine.setAttribute('stroke-width', thick);
+                }
+
+                clearResisData();
+            }
+        }
+
+        function updateResisSimulation() {
+            const lSlider = document.getElementById('slider-resis-l');
+            if (!lSlider) return;
+
+            resisL = parseFloat(lSlider.value);
+            const lLbl = document.getElementById('slider-resis-l-lbl');
+            if (lLbl) lLbl.innerText = resisL.toFixed(2) + ' m';
+
+            // Calculate nominal resistance: R = rho * L / A
+            const rNominal = (trueCopperRho * resisL) / resisArea;
+            
+            // Add tiny fluctuations to show live measurement noise
+            const noise = 1.0 + (Math.random() - 0.5) * 0.015;
+            resisR = rNominal * noise;
+
+            const ohmmeterScreen = document.getElementById('svg-resis-ohmmeter');
+            if (ohmmeterScreen) ohmmeterScreen.textContent = resisR.toFixed(3) + ' Ω';
+
+            // Reposition contact probe horizontally
+            // Graduate range: L from 0 to 2.0m maps to x=20px to x=240px (span=220px)
+            const targetX = 20 + (resisL / 2.0) * 220;
+            const probeGrp = document.getElementById('svg-resis-probe');
+            if (probeGrp) {
+                probeGrp.setAttribute('transform', `translate(${targetX}, 103)`);
+                // Stretch the red wire in parallel
+                const redWire = document.getElementById('svg-resis-red-wire');
+                if (redWire) {
+                    // red wire starts from ohmmeter terminal at x=105, y=50 relative to canvas
+                    // in probe's local coordinate system: origin is (targetX, 103)
+                    const localStartX = 105 - targetX;
+                    const localStartY = 50 - 103;
+                    redWire.setAttribute('d', `M ${localStartX} ${localStartY} Q ${localStartX / 2} -20 0 -12`);
+                }
+            }
+        }
+
+        function recordResisPoint() {
+            // Prevent duplicate records for the exact same length
+            resisPoints = resisPoints.filter(p => Math.abs(p.l - resisL) > 0.01);
+
+            resisPoints.push({ l: resisL, r: resisR, a: resisArea });
+            resisPoints.sort((a,b) => a.l - b.l);
+
+            updateResisTable();
+            recalculateResisRegression();
+        }
+
+        function updateResisTable() {
+            const tbody = document.getElementById('resis-tbl-body');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+
+            if (resisPoints.length === 0) {
+                tbody.innerHTML = `<tr id="resis-empty-row"><td colspan="5" class="p-4 text-center text-slate-400 italic">No experimental runs recorded. Adjust wire length and click "Record Point".</td></tr>`;
+                return;
+            }
+
+            resisPoints.forEach((p, idx) => {
+                const pointRho = (p.r * p.a) / p.l;
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50 border-b font-mono";
+                tr.innerHTML = `
+                    <td class="p-2 border font-mono">${idx + 1}</td>
+                    <td class="p-2 border font-mono">${p.l.toFixed(2)} m</td>
+                    <td class="p-2 border font-mono">${p.a.toExponential(2)} m²</td>
+                    <td class="p-2 border text-right font-mono">${p.r.toFixed(3)} Ω</td>
+                    <td class="p-2 border text-right font-mono">${pointRho.toExponential(3)} Ω m</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function clearResisData() {
+            resisPoints = [];
+            updateResisTable();
+            recalculateResisRegression();
+        }
+
+        function recalculateResisRegression() {
+            const pointsCount = document.getElementById('resis-points-count');
+            if (!pointsCount) return;
+            const numPts = resisPoints.length;
+            pointsCount.innerText = `${numPts} point${numPts !== 1 ? 's' : ''} plotted`;
+
+            let slope = null;
+
+            // Fit line passing through origin (R = m * L)
+            // m = sum(L * R) / sum(L^2)
+            if (numPts >= 1) {
+                let sumLR = 0;
+                let sumLL = 0;
+                for (let i = 0; i < numPts; i++) {
+                    const lVal = resisPoints[i].l;
+                    const rVal = resisPoints[i].r;
+                    sumLR += lVal * rVal;
+                    sumLL += lVal * lVal;
+                }
+                if (sumLL > 0) {
+                    slope = sumLR / sumLL;
+                }
+            }
+
+            const slopeEl = document.getElementById('resis-calc-slope');
+            const rhoEl = document.getElementById('resis-calc-rho');
+            const errorEl = document.getElementById('resis-error');
+
+            if (slope !== null) {
+                slopeEl.innerText = slope.toFixed(4) + " Ω/m";
+                // rho = m * A
+                const expRho = slope * resisArea;
+                rhoEl.innerText = expRho.toExponential(3) + " Ω m";
+                
+                const percentError = Math.abs((expRho - trueCopperRho) / trueCopperRho) * 100;
+                errorEl.innerText = percentError.toFixed(1) + "%";
+                if (percentError < 5.0) {
+                    errorEl.className = "font-bold text-green-600";
+                } else {
+                    errorEl.className = "font-bold text-red-600 animate-pulse";
+                }
+            } else {
+                slopeEl.innerText = "-- Ω/m";
+                rhoEl.innerText = "-- Ω m";
+                errorEl.innerText = "--";
+                errorEl.className = "font-bold text-slate-700";
+            }
+
+            drawResisGraph(slope);
+        }
+
+        function drawResisGraph(slope) {
+            const dotGrp = document.getElementById('svg-resis-dots');
+            const lineGrp = document.getElementById('svg-resis-best-fit');
+            if (!dotGrp || !lineGrp) return;
+
+            dotGrp.innerHTML = '';
+            lineGrp.innerHTML = '';
+
+            // X-axis limit: 0 to 2.0 m -> maps to width 50 to 420 px
+            // Y-axis limit: 0 to 8.0 Ω -> maps to height 180 down to 40 px
+            const mapX = (lVal) => 50 + (lVal / 2.0) * 370;
+            const mapY = (rVal) => 180 - (rVal / 8.0) * 140;
+
+            // Plot Regression Line
+            if (slope !== null) {
+                const startX = 0;
+                const startY = 0;
+                const endX = 2.0;
+                const endY = slope * endX;
+
+                const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+                line.setAttribute('x1', mapX(startX));
+                line.setAttribute('y1', mapY(startY));
+                line.setAttribute('x2', mapX(endX));
+                line.setAttribute('y2', mapY(Math.min(8.0, endY)));
+                line.setAttribute('stroke', '#22d3ee');
+                line.setAttribute('stroke-width', '2');
+                line.setAttribute('stroke-dasharray', '3');
+                lineGrp.appendChild(line);
+            }
+
+            // Plot Dots
+            resisPoints.forEach(pt => {
+                const cx = mapX(pt.l);
+                const cy = mapY(pt.r);
+
+                if (cx >= 50 && cx <= 420 && cy >= 40 && cy <= 180) {
+                    const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                    circle.setAttribute('cx', cx);
+                    circle.setAttribute('cy', cy);
+                    circle.setAttribute('r', '5');
+                    circle.setAttribute('fill', '#fbbf24');
+                    circle.setAttribute('stroke', '#1e293b');
+                    circle.setAttribute('stroke-width', '1.5');
+                    dotGrp.appendChild(circle);
+                }
+            });
+        }
+
+        // ==========================================
+        // WORKBOOK DATA CHECKERS
+        // ==========================================
+        function toggleSolution(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.toggle('hidden');
+        }
+
+        function checkTask1() {
+            const val = parseFloat(document.getElementById('task1-input').value);
+            const msg = document.getElementById('msg-task-1');
+
+            // Area = 5e-4 * 1.5e-2 = 7.5e-6 m^2
+            // R = 2.8e-8 * 0.20 / 7.5e-6 = 7.467e-4 Ohm = 0.75 mOhm (or 0.747 mOhm)
+            if (Math.abs(val - 0.75) < 0.02 || Math.abs(val - 0.747) < 0.02) {
+                msg.textContent = "Correct! The resistance of the Aluminium block is approximately 0.75 milliohms.";
+                msg.className = "mt-4 font-semibold text-green-600";
+            } else {
+                msg.textContent = "Incorrect. Check your dimensional conversions and calculate Area = width * thickness.";
+                msg.className = "mt-4 font-semibold text-red-600";
+            }
+        }
+
+        function checkTask2() {
+            const val = parseFloat(document.getElementById('task2-input').value);
+            const msg = document.getElementById('msg-task-2');
+
+            // R = 1.7e-8 * 20.0 / 2e-6 = 0.17 Ohm
+            if (Math.abs(val - 0.17) < 0.01) {
+                msg.textContent = "Correct! The electrical resistance of the copper wire is exactly 0.17 Ω.";
+                msg.className = "mt-4 font-semibold text-green-600";
+            } else {
+                msg.textContent = "Incorrect. Apply the resistivity formula: R = ρ * (L / A).";
+                msg.className = "mt-4 font-semibold text-red-600";
+            }
+        }
+
+        // ==========================================
+        // MCQ SELF ASSESSMENT LOGIC
+        // ==========================================
+        const mcqAnswers = {
+            1: 'B',
+            2: 'B',
+            3: 'B',
+            4: 'B',
+            5: 'B'
+        };
+
+        function checkMCQ(qNum, selected, btnEl) {
+            const feedback = document.getElementById(`feedback-${qNum}`);
+            const buttons = document.querySelectorAll(`.quiz-opt-${qNum}`);
+            
+            if (!feedback) return;
+            feedback.classList.remove('hidden', 'text-green-600', 'text-red-600');
+            
+            if (selected === mcqAnswers[qNum]) {
+                feedback.innerText = "Correct! Well done.";
+                feedback.classList.add('text-green-600');
+            } else {
+                feedback.innerText = `Incorrect. The correct answer was option ${mcqAnswers[qNum]}.`;
+                feedback.classList.add('text-red-600');
+            }
+            feedback.classList.remove('hidden');
+
+            buttons.forEach(btn => {
+                btn.classList.remove('ring-2', 'ring-cyan-500', 'bg-cyan-50');
+            });
+            if (btnEl) btnEl.classList.add('ring-2', 'ring-cyan-500', 'bg-cyan-50');
+        }
+
+        // Launch scripts within safety DOM ready wrapper
+        window.addEventListener('DOMContentLoaded', () => {
+            setTrueResistor(50);
+            updateLabSimulation();
+
+            setResisSWG(40);
+            updateResisSimulation();
+        });
+    </script>
+</body>
+</html>
